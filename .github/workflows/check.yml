@@ -29,11 +29,16 @@ on:
         description: "Debug: print page structure and keep raw HTML"
         type: boolean
         default: false
+      chain:
+        description: "Start the continuous watcher (each run starts the next one)"
+        type: boolean
+        default: false
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'check-batches' }}
+  group: ${{ (github.event_name == 'workflow_dispatch' && !inputs.chain) && 'manual' || 'check-batches' }}
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -63,11 +68,12 @@ jobs:
       - name: Check seats
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CONTINUOUS: ${{ github.event_name == 'schedule' || inputs.chain }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python watcher.py check
-          else
+          if [ "$CONTINUOUS" = "true" ]; then
             python watcher.py watch --minutes 14 --interval 30
+          else
+            python watcher.py check
           fi
       - name: Save state
         if: always()
@@ -81,3 +87,8 @@ jobs:
             git pull --rebase -X theirs origin main && git push && break
             sleep 3
           done
+      - name: Start next run
+        if: always() && (github.event_name == 'schedule' || inputs.chain)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run check.yml -f chain=true
