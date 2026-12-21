@@ -1,0 +1,70 @@
+name: check-batches
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region"
+        type: choice
+        options: [Eastern, Central, Foreign, Northern, Southern, Western]
+      city:
+        description: "City / POU name, e.g. Kolkata (leave empty to skip changing preferences)"
+        type: string
+        default: ""
+      course:
+        description: "Course (ITT = ICITSS - Information Technology, OC = ICITSS - Orientation Course)"
+        type: choice
+        options:
+          - ICITSS - Information Technology
+          - ICITSS - Orientation Course
+          - AICITSS - Advanced Information Technology
+          - Advanced (ICITSS) MCS Course
+          - Advanced (ICITSS) MCS Course - Weekend
+      reset:
+        description: "Remove all earlier preferences first"
+        type: boolean
+        default: false
+      discover:
+        description: "Debug: print page structure and keep raw HTML"
+        type: boolean
+        default: false
+concurrency:
+  group: check-batches
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Save preference
+        if: github.event_name == 'workflow_dispatch' && inputs.city != ''
+        env:
+          REGION: ${{ inputs.region }}
+          CITY: ${{ inputs.city }}
+          COURSE: ${{ inputs.course }}
+          RESET: ${{ inputs.reset }}
+        run: |
+          python watcher.py setup --region "$REGION" --city "$CITY" --course "$COURSE" $([ "$RESET" = "true" ] && echo --reset)
+      - name: Discover (debug)
+        if: github.event_name == 'workflow_dispatch' && inputs.discover
+        run: python watcher.py discover
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.discover
+        with:
+          name: debug-html
+          path: debug/
+      - name: Check seats
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python watcher.py check
+      - name: Save state
+        run: |
+          git config user.name "batch-bot"
+          git config user.email "batch-bot@users.noreply.github.com"
+          git add prefs.json state.json
+          git diff --cached --quiet || (git commit -m "update" && git push)
