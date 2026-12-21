@@ -220,8 +220,26 @@ def snapshot(results):
     return snap
 
 
+def info(row):
+    """dates (dd/mm/yyyy) and timing, picked out of a batch row by their shape"""
+    dates = [c for c in row if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{2,4}", c)]
+    times = [c for c in row if re.search(r"\d", c) and re.search(r"(AM|PM)\b", c, re.I)]
+    out = []
+    if dates:
+        out.append(" to ".join(dates[:2]))
+    if times:
+        out.append(times[0])
+    return " | ".join(out)
+
+
 def seats_str(v):
-    return " (" + ", ".join(f"{h}: {x}" for h, x in v["seats"].items()) + ")" if v["seats"] else ""
+    parts = []
+    if v["seats"]:
+        parts.append(" (" + ", ".join(f"{h}: {x}" for h, x in v["seats"].items()) + ")")
+    i = info(v["row"])
+    if i:
+        parts.append(" | " + i)
+    return "".join(parts)
 
 
 def diff(old, new):
@@ -234,7 +252,7 @@ def diff(old, new):
             for h, b in v["seats"].items():
                 a = o["seats"].get(h)
                 if a != b:
-                    out.append(f"{k}: {h} {a} -> {b}")
+                    out.append(f"{k}: {h} {a} -> {b}" + (f" | {info(v['row'])}" if info(v["row"]) else ""))
         elif v["row"] != o["row"]:
             out.append(f"{k}: {o['row']} -> {v['row']}")
     out += [f"Batch gone: {k}" for k in old if k not in new]
