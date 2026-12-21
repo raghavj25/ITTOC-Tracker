@@ -3,5 +3,10 @@
   "region": "Western",
   "city": "Pune",
   "course": "ICITSS - Orientation Course"
+ },
+ {
+  "region": "Western",
+  "city": "pune",
+  "course": "ICITSS - Information Technology"
  }
 ]

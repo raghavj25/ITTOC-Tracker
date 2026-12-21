@@ -32,6 +32,76 @@
     }
    }
   },
+  "fails": 1,
+  "warned": false
+ },
+ "western|pune|icitss - information technology": {
+  "snap": {
+   "PUNE | ICITSSITT__PUNE_137": {
+    "row": [
+     "ICITSSITT__PUNE_137",
+     "0",
+     "19/01/2027",
+     "03/02/2027",
+     "7-0-AM to 1-0-PM",
+     "PUNE",
+     "ICITSS - Information Technology",
+     "General",
+     ""
+    ],
+    "seats": {
+     "Available Seats": "0"
+    }
+   },
+   "PUNE | ICITSSITT__PUNE_138": {
+    "row": [
+     "ICITSSITT__PUNE_138",
+     "0",
+     "19/01/2027",
+     "03/02/2027",
+     "2-0-PM to 8-0-PM",
+     "PUNE",
+     "ICITSS - Information Technology",
+     "General",
+     ""
+    ],
+    "seats": {
+     "Available Seats": "0"
+    }
+   },
+   "PUNE | ICITSSITT__PUNE_139": {
+    "row": [
+     "ICITSSITT__PUNE_139",
+     "0",
+     "05/02/2027",
+     "19/02/2027",
+     "7-0-AM to 1-0-PM",
+     "PUNE",
+     "ICITSS - Information Technology",
+     "General",
+     ""
+    ],
+    "seats": {
+     "Available Seats": "0"
+    }
+   },
+   "PUNE | ICITSSITT__PUNE_140": {
+    "row": [
+     "ICITSSITT__PUNE_140",
+     "0",
+     "05/02/2027",
+     "19/02/2027",
+     "2-0-PM to 8-0-PM",
+     "PUNE",
+     "ICITSS - Information Technology",
+     "General",
+     ""
+    ],
+    "seats": {
+     "Available Seats": "0"
+    }
+   }
+  },
   "fails": 0,
   "warned": false
  }
