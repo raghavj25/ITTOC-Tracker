@@ -299,6 +299,19 @@ def check():
     STATE.write_text(json.dumps(state, indent=1))
 
 
+def watch(minutes, interval):
+    import time
+    end = time.time() + minutes * 60
+    while True:
+        try:
+            check()
+        except Exception as e:  # never let one bad loop kill the run
+            print("check error:", e)
+        if time.time() + interval >= end:
+            break
+        time.sleep(interval)
+
+
 def setup(args):
     def ask(prompt, val):
         return val or (input(prompt).strip() if sys.stdin.isatty() else "")
@@ -344,6 +357,9 @@ if __name__ == "__main__":
     sp = sub.add_parser("setup")
     sp.add_argument("--region"), sp.add_argument("--city"), sp.add_argument("--course")
     sp.add_argument("--reset", action="store_true")
+    wp = sub.add_parser("watch")
+    wp.add_argument("--minutes", type=float, default=14)
+    wp.add_argument("--interval", type=float, default=30)
     for c in ("check", "discover", "test"):
         sub.add_parser(c)
     a = ap.parse_args()
@@ -351,6 +367,8 @@ if __name__ == "__main__":
         setup(a)
     elif a.cmd == "check":
         check()
+    elif a.cmd == "watch":
+        watch(a.minutes, a.interval)
     elif a.cmd == "discover":
         discover()
     else:
