@@ -104,5 +104,41 @@
   },
   "fails": 0,
   "warned": false
+ },
+ "western|pimpri chinchwad|icitss - orientation course": {
+  "snap": {
+   "PIMPRI CHINCHWAD | ICITSSOC__PIMPRI CHINCHWAD_96": {
+    "row": [
+     "ICITSSOC__PIMPRI CHINCHWAD_96",
+     "8",
+     "19/01/2027",
+     "04/02/2027",
+     "8-0-AM to 2-0-PM",
+     "PIMPRI CHINCHWAD",
+     "ICITSS - Orientation Course",
+     "General"
+    ],
+    "seats": {
+     "Available Seats": "8"
+    }
+   },
+   "PIMPRI CHINCHWAD | ICITSSOC__PIMPRI CHINCHWAD_97": {
+    "row": [
+     "ICITSSOC__PIMPRI CHINCHWAD_97",
+     "39",
+     "19/01/2027",
+     "04/02/2027",
+     "2-0-PM to 8-0-PM",
+     "PIMPRI CHINCHWAD",
+     "ICITSS - Orientation Course",
+     "General"
+    ],
+    "seats": {
+     "Available Seats": "39"
+    }
+   }
+  },
+  "fails": 0,
+  "warned": false
  }
 }
