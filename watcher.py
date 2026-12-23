@@ -265,10 +265,14 @@ def notify(title, message, click=PORTAL):
     if not topic:
         print(f"[NTFY_TOPIC not set] {title}\n{message}")
         return
+    extra = {}
+    login_id = os.environ.get("LOGIN_ID", "").strip()
+    if login_id and not any(c in login_id for c in '"\r\n') and login_id.isascii():
+        extra["Actions"] = f'copy, Copy login ID, "{login_id}"'
     req = urllib.request.Request(
         f"https://ntfy.sh/{topic}", data=message.encode("utf-8"),
         headers={"Title": title.encode("ascii", "replace").decode(), "Priority": "urgent",
-                 "Tags": "bell", "Click": click}, method="POST")
+                 "Tags": "bell", "Click": click, **extra}, method="POST")
     urllib.request.urlopen(req, timeout=30).read()
 
 

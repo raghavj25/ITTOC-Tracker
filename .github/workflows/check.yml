@@ -29,6 +29,10 @@ on:
         description: "Debug: print page structure and keep raw HTML"
         type: boolean
         default: false
+      test:
+        description: "Send a test alert only"
+        type: boolean
+        default: false
       chain:
         description: "Start the continuous watcher (each run starts the next one)"
         type: boolean
@@ -68,9 +72,13 @@ jobs:
       - name: Check seats
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LOGIN_ID: ${{ secrets.LOGIN_ID }}
+          TEST: ${{ inputs.test }}
           CONTINUOUS: ${{ github.event_name == 'schedule' || inputs.chain }}
         run: |
-          if [ "$CONTINUOUS" = "true" ]; then
+          if [ "$TEST" = "true" ]; then
+            python watcher.py test
+          elif [ "$CONTINUOUS" = "true" ]; then
             python watcher.py watch --minutes 14 --interval 30
           else
             python watcher.py check
