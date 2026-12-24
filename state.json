@@ -19,7 +19,7 @@
    "PUNE | ICITSSOC__PUNE_156": {
     "row": [
      "ICITSSOC__PUNE_156",
-     "4",
+     "3",
      "19/01/2027",
      "05/02/2027",
      "2-0-PM to 8-0-PM",
@@ -28,13 +28,13 @@
      "General"
     ],
     "seats": {
-     "Available Seats": "4"
+     "Available Seats": "3"
     }
    },
    "PUNE | ICITSSOC__PUNE_157": {
     "row": [
      "ICITSSOC__PUNE_157",
-     "1",
+     "0",
      "19/01/2027",
      "05/02/2027",
      "7-30-AM to 1-30-PM",
@@ -43,13 +43,13 @@
      "General"
     ],
     "seats": {
-     "Available Seats": "1"
+     "Available Seats": "0"
     }
    },
    "PUNE | ICITSSOC__PUNE_158": {
     "row": [
      "ICITSSOC__PUNE_158",
-     "34",
+     "33",
      "19/01/2027",
      "05/02/2027",
      "2-0-PM to 8-0-PM",
@@ -58,7 +58,7 @@
      "General"
     ],
     "seats": {
-     "Available Seats": "34"
+     "Available Seats": "33"
     }
    }
   },
