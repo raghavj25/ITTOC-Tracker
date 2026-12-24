@@ -34,7 +34,7 @@
    "PUNE | ICITSSOC__PUNE_157": {
     "row": [
      "ICITSSOC__PUNE_157",
-     "39",
+     "35",
      "19/01/2027",
      "05/02/2027",
      "7-30-AM to 1-30-PM",
@@ -43,13 +43,13 @@
      "General"
     ],
     "seats": {
-     "Available Seats": "39"
+     "Available Seats": "35"
     }
    },
    "PUNE | ICITSSOC__PUNE_158": {
     "row": [
      "ICITSSOC__PUNE_158",
-     "42",
+     "41",
      "19/01/2027",
      "05/02/2027",
      "2-0-PM to 8-0-PM",
@@ -58,7 +58,7 @@
      "General"
     ],
     "seats": {
-     "Available Seats": "42"
+     "Available Seats": "41"
     }
    }
   },
